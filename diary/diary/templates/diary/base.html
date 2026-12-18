@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Дневник{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f7f7fb;
+            color: #1f2937;
+        }
+        .container {
+            max-width: 900px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+        }
+        .top-nav {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .btn {
+            border: none;
+            border-radius: 8px;
+            background: #16a34a;
+            color: #fff;
+            padding: 10px 14px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .btn-secondary {
+            background: #15803d;
+        }
+        .btn-danger {
+            background: #166534;
+        }
+        input, textarea, select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            margin-top: 6px;
+        }
+        label {
+            font-weight: 600;
+        }
+        .pagination {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 14px;
+        }
+        .meta {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-nav">
+            <a class="btn" href="{% url 'diary:entry_list' %}">Все записи</a>
+            <a class="btn btn-secondary" href="{% url 'diary:entry_create' %}">Новая запись</a>
+        </div>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

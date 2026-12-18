@@ -1,0 +1,23 @@
+{% extends "diary/base.html" %}
+
+{% block title %}{{ form_title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ form_title }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div style="margin-bottom: 12px;">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+            <div style="color: #dc2626;">{{ field.errors }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <button class="btn" type="submit">Сохранить</button>
+        <a class="btn btn-secondary" href="{% url 'diary:entry_list' %}">Отмена</a>
+    </form>
+</div>
+{% endblock %}

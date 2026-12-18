@@ -1,0 +1,5 @@
+.venv/
+db.sqlite3
+__pycache__/
+diary_entries/__pycache__/
+diary_site/__pycache__/

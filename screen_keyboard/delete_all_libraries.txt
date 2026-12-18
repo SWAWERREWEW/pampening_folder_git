@@ -1,0 +1,2 @@
+iouwiegoierhjogirejifjdgfgsgfdgsgdfsg
+pip uninstall pillow pynput pystray six

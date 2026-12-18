@@ -1,0 +1,65 @@
+{% extends "diary/base.html" %}
+
+{% block title %}Записи дневника{% endblock %}
+
+{% block content %}
+<div class="card">
+    <form method="get">
+        <div class="row">
+            <div>
+                <label for="id_sort">Сортировка</label>
+                <select id="id_sort" name="sort">
+                    <option value="date_desc" {% if sort == "date_desc" %}selected{% endif %}>Дата: новые сверху</option>
+                    <option value="date_asc" {% if sort == "date_asc" %}selected{% endif %}>Дата: старые сверху</option>
+                    <option value="title_asc" {% if sort == "title_asc" %}selected{% endif %}>Заголовок: А-Я</option>
+                    <option value="title_desc" {% if sort == "title_desc" %}selected{% endif %}>Заголовок: Я-А</option>
+                </select>
+            </div>
+            <div>
+                <label for="id_q">Поиск</label>
+                <input id="id_q" type="text" name="q" value="{{ query }}" placeholder="Заголовок или текст" />
+            </div>
+            <div>
+                <label for="id_date_from">Дата от</label>
+                <input id="id_date_from" type="date" name="date_from" value="{{ date_from }}" />
+            </div>
+            <div>
+                <label for="id_date_to">Дата до</label>
+                <input id="id_date_to" type="date" name="date_to" value="{{ date_to }}" />
+            </div>
+        </div>
+        <div style="margin-top: 12px;">
+            <button class="btn" type="submit">Применить</button>
+        </div>
+    </form>
+</div>
+
+{% for entry in page_obj %}
+<div class="card">
+    <h3 style="margin: 0 0 8px 0;">
+        <a href="{% url 'diary:entry_detail' entry.pk %}" style="color: inherit; text-decoration: none;">
+            {{ entry.title }}
+        </a>
+    </h3>
+    <div class="meta">{{ entry.entry_date }}</div>
+    <p>{{ entry.content|truncatechars:220 }}</p>
+    <a class="btn" href="{% url 'diary:entry_detail' entry.pk %}">Открыть запись</a>
+</div>
+{% empty %}
+<div class="card">
+    Пока нет записей. Нажмите "Новая запись", чтобы добавить первую.
+</div>
+{% endfor %}
+
+{% if page_obj.paginator.num_pages > 1 %}
+<div class="pagination">
+    {% if page_obj.has_previous %}
+    <a class="btn btn-secondary" href="?page={{ page_obj.previous_page_number }}&sort={{ sort }}&q={{ query }}&date_from={{ date_from }}&date_to={{ date_to }}">Назад</a>
+    {% endif %}
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+    <a class="btn btn-secondary" href="?page={{ page_obj.next_page_number }}&sort={{ sort }}&q={{ query }}&date_from={{ date_from }}&date_to={{ date_to }}">Вперед</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

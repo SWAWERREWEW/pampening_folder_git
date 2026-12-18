@@ -1,0 +1,18 @@
+{
+  "_help": "Настройки применяются при следующем запуске (двойной клик по start.bat). Треки подхватываются из папок sounds при запуске.",
+  "_help_sounds": "Положите свои mp3/wav/ogg в sounds/library. Короткий звук включения — в sounds/startup. Официальную музыку Genshin нужно добавить самостоятельно.",
+  "_help_random": "Случайный режим крутится всё время, пока плеер включён: каждый раз выбирается пауза от random_min_minutes до random_max_minutes, затем случайный трек, затем снова пауза.",
+  "hotkey": "ctrl+alt+c",
+  "hotkey_enabled": true,
+  "volume": 0.85,
+  "sounds_library": "sounds/library",
+  "sounds_startup": "sounds/startup",
+  "startup_sound_enabled": true,
+  "startup_volume": 0.22,
+  "random_mode_enabled": true,
+  "random_min_minutes": 1,
+  "random_max_minutes": 5,
+  "dont_interrupt_playback": true,
+  "run_at_windows_login": false,
+  "log_file": "damsel_player.log"
+}

@@ -1,0 +1,18 @@
+{% extends "diary/base.html" %}
+
+{% block title %}Удалить запись{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Удалить запись?</h2>
+    <p><strong>{{ entry.title }}</strong></p>
+    <p class="meta">Дата: {{ entry.entry_date }}</p>
+    <p>Это действие нельзя отменить. Текстовый файл записи тоже будет удален.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Да, удалить</button>
+        <a class="btn btn-secondary" href="{% url 'diary:entry_detail' entry.pk %}">Отмена</a>
+    </form>
+</div>
+{% endblock %}

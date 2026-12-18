@@ -1,0 +1,16 @@
+{% extends "diary/base.html" %}
+
+{% block title %}{{ entry.title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ entry.title }}</h2>
+    <div class="meta">Дата: {{ entry.entry_date }}</div>
+    <div style="margin-top: 10px;">
+        <a class="btn" href="{% url 'diary:entry_edit' entry.pk %}">Редактировать</a>
+        <a class="btn btn-danger" href="{% url 'diary:entry_delete' entry.pk %}">Удалить</a>
+    </div>
+    <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 12px 0;" />
+    <p style="white-space: pre-line;">{{ entry.content }}</p>
+</div>
+{% endblock %}

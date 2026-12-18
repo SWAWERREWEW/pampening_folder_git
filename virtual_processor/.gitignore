@@ -1,0 +1,4 @@
+node_modules/
+certs/*.key
+certs/*.crt
+doc-text.txt

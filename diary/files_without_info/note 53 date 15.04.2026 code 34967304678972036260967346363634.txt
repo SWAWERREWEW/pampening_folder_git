@@ -1,0 +1,4 @@
+﻿note 15.04.2026 time 10:53
+
+1. airflow learn
+2. math control work result √
